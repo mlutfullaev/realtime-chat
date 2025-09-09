@@ -5,6 +5,7 @@ import (
 	"log"
 	"sync"
 	"telegram/config"
+	"telegram/models"
 
 	"gorm.io/driver/postgres"
 	"gorm.io/gorm"
@@ -27,6 +28,11 @@ func InitDB() {
 
 		DB, err := gorm.Open(postgres.Open(dsn), &gorm.Config{})
 
+		if err != nil {
+			log.Fatal(err)
+		}
+
+		err = DB.AutoMigrate(&models.Message{}, &models.Chat{}, &models.User{})
 		if err != nil {
 			log.Fatal(err)
 		}

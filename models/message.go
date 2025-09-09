@@ -1,8 +1,14 @@
 package models
 
-import "gorm.io/gorm"
+import (
+	"gorm.io/gorm"
+)
 
 type Message struct {
 	gorm.Model
-	ID int
+	Content string
+	SenderID int
+	Sender User
+	ChatID int
+	Chat Chat
 }
